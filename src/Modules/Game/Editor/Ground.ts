@@ -1,0 +1,19 @@
+import k from "../../../Engine";
+import { LevelData } from "./EditorContext";
+
+export default function addGround(levelData: LevelData)
+{
+    const line = k.add([
+        k.sprite("gnd_line"),
+        k.pos(0, levelData.groundLevel + 2),
+        k.scale(2, 1),
+        k.anchor("center"),
+        k.layer("main"),
+        k.z(-500),
+        k.color(levelData.colors.gl)
+    ]);
+
+    line.onUpdate(() => {
+        line.pos.x = k.getCamPos().x;
+    });
+}
