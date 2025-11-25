@@ -1,5 +1,5 @@
 import k from "../../../Engine";
-import { LevelData } from "./EditorContext";
+import { editorManager, LevelData } from "./EditorContext";
 
 export default function addGround(levelData: LevelData)
 {
@@ -12,6 +12,21 @@ export default function addGround(levelData: LevelData)
         k.z(-500),
         k.color(levelData.colors.gl)
     ]);
+
+    const lineHitbox = k.add([
+        k.rect(k.width(), 2, {
+            fill: false,
+        }),
+        k.pos(-k.width() / 2, levelData.groundLevel + 2),
+        k.area(),
+        k.body({
+            isStatic: true
+        }),
+    ]);
+
+    lineHitbox.onUpdate(() => {
+        lineHitbox.pos.x = editorManager.globalReferences["player"].pos.x - k.width() / 2;
+    });
 
     line.onUpdate(() => {
         line.pos.x = k.getCamPos().x;

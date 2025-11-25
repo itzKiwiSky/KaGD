@@ -87,5 +87,8 @@ export default function addTile(levelData: LevelData, pos: Vec2, objID: string)
         "objectHitbox"
     ]);
 
+    if (def.kind === "solid")
+        hitbox.use(k.body({ isStatic: true }));
+
     return tile;
 }

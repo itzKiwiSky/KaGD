@@ -28,6 +28,8 @@ export type LevelData = {
 
 export const editorManager = k.add([
     {
+        globalReferences: {},
+
         levelData: {
             bgID: "bg2",
             groundID: "gnd1",

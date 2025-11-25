@@ -32,6 +32,7 @@ k.scene("editorscene", () => {
     const player = addPlayer();
     player.pos = k.vec2(0, editorManager.levelData.groundLevel);
     player.paused;
+    editorManager.globalReferences["player"] = player;
 
     // hud //
     const lvlConfig = k.add([
