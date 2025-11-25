@@ -18,12 +18,14 @@ k.scene("playscene", () => {
         }
     ]);
 
-    addPlayer();
+    addPlayer().paused = false;
 
     k.add([
         k.pos(32, k.height() - 64),
         k.rect(k.width() - 64, 32),
         k.area(),
-        k.body({isStatic: true}),
+        k.body({ isStatic: true }),
+
+        "solid"
     ])
 });

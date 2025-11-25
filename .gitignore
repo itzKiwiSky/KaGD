@@ -1,3 +1,9 @@
 node_modules/
 dist/
 .DS_Store
+/bin
+.storage
+*.log
+.tmp
+# Neutralinojs client (minified)
+neutralino.js

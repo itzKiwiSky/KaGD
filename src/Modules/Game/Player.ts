@@ -4,17 +4,18 @@ import k from "../../Engine";
 export default function addPlayer()
 {
     const player = k.add([
-        k.pos(32, k.center().y),
+        k.pos(0, k.center().y),
         k.area(),
         k.body(),
-        k.rect(48, 48),
+        k.rect(64, 64),
         k.anchor("bot"),
 
         {
-            jumpConstant: 880,
+            jumpConstant: 950,
             icon: "default",
             safeAngle: 5,
-            speed: 500,
+            speed: 600,
+            gdd: false,
         }
     ]);
 
@@ -25,8 +26,10 @@ export default function addPlayer()
         k.sprite("icon_" + player.icon),
         k.anchor("center"),
         k.rotate(),
-        k.scale(0.42),
+        k.scale(),
     ]);
+
+    playerIcon.scale = k.vec2(64 / playerIcon.width);
 
     player.onUpdate(() => {
         // center camera to player
@@ -35,7 +38,7 @@ export default function addPlayer()
     });
 
     player.onBeforePhysicsResolve((collision) => {
-        if (collision.target.is(["block", "soft"]) && player.isJumping()) {
+        if (collision.target.is(["solid", "ground"]) && player.isJumping()) {
             collision.preventResolution();
         }
     });
@@ -49,10 +52,12 @@ export default function addPlayer()
     });
 
     player.onUpdate(() => {
-        if ((k.isKeyDown(["space", "z", "w", "up"]) || k.isMouseDown("left"))  && player.isGrounded())
+        if (k.isKeyDown(["space", "z", "w", "up"]) /*|| k.isMouseDown("left"))*/ && player.isGrounded())
             player.jump(player.jumpConstant);
 
         player.move(player.speed, 0);
+
+        player.gdd = player.isGrounded();
 
         if (!player.isGrounded())
         {

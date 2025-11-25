@@ -8,10 +8,16 @@ export const objectsNames: Array<string> = [
     "yellow_bump", "pink_bump", "blue_bump", "red_bump",
 ];
 
+export const songNames: Array<string> = [ "synthbit" ];
+
 export type LevelData = { 
     bgID?: string; 
     groundID?: string; 
-    groundLevel?: number; 
+    groundLevel?: number;
+    musicData: {
+        musicID: number;
+        isCustom: boolean;
+    };
     colors?: { 
         obj: Color; 
         bg: Color; 
@@ -39,6 +45,10 @@ export const editorManager = k.add([
                 bg: k.rgb(50, 62, 142),
                 gl: k.rgb(255, 255, 255),
             },
+            musicData: {
+                musicID: 0,
+                isCustom: false,
+            },
             bgProps: {
                 offsetX: 0,
                 offsetY: 0,
@@ -58,8 +68,27 @@ export const editorManager = k.add([
         globalRotation: 0,
 
         configUIShow: false,
+
+        resetPlayMode(){},
+        enablePlayMode(){}
     }
 ]);
+
+editorManager.resetPlayMode = () => {
+    editorManager.globalReferences["player"].paused = true;
+    editorManager.globalReferences["player"].pos.x = 0;
+    editorManager.globalReferences["music"].stop();
+    editorManager.globalReferences["music"].seek(0);
+    k.setCamPos(0, k.getCamPos().y);
+    editorManager.isPlayMode = false;
+};
+
+editorManager.enablePlayMode = () => {
+    editorManager.globalReferences["player"].paused = false;
+    editorManager.globalReferences["music"].seek(0);
+    editorManager.globalReferences["music"].play();
+    editorManager.isPlayMode = true;
+};
 
 export const objectDef = {
     "block": {
@@ -109,7 +138,7 @@ export const objectDef = {
         offsetY: -6,
         w: 76,
         h: 76,
-        kind: "boost"
+        kind: "gravboost"
     },
     "red_orb": {
         offsetX: -6,
@@ -144,6 +173,6 @@ export const objectDef = {
         offsetY: 56,
         w: 60,
         h: 8,
-        kind: "boost"
+        kind: "gravboost",
     },
 }

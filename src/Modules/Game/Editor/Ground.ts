@@ -22,6 +22,8 @@ export default function addGround(levelData: LevelData)
         k.body({
             isStatic: true
         }),
+
+        "ground",
     ]);
 
     lineHitbox.onUpdate(() => {

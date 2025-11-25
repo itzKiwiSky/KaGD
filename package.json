@@ -4,13 +4,17 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
+        "desktop:dev": "neu run",
+        "desktop:build": "neu build",
         "preview": "vite preview",
         "zip": "npm run build && mkdir -p dist && zip -r dist/game.zip dist -x \"**/.DS_Store\"",
         "check": "tsc",
-        "create-stage": "node scripts/NewStage.js"
+        "create-stage": "node scripts/NewStage.js",
+        "neu": "neu"
     },
     "dependencies": {
         "@kaplayjs/crew": "^2.0.0",
+        "@neutralinojs/neu": "^11.6.0",
         "kaplay": "^4000.0.0-alpha.22"
     },
     "devDependencies": {

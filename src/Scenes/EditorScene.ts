@@ -4,13 +4,15 @@ import newButton from "../Interface/Button";
 import drawEditorGrid from "../Modules/Game/Editor/GridEditor";
 import addEnviromentBackground from "../Modules/Game/Editor/Background";
 import addGround from "../Modules/Game/Editor/Ground";
-import { editorManager, objectsNames } from "../Modules/Game/Editor/EditorContext";
+import { editorManager, objectsNames, songNames } from "../Modules/Game/Editor/EditorContext";
 import addTile from "../Modules/Game/Editor/Tile";
 import addConfigHUD from "../Modules/Game/Editor/HUD/LevelConfigEditor";
 import addPlayer from "../Modules/Game/Player";
+import addEditorButtons, { lvlConfig, lvlPlay } from "../Modules/Game/Editor/HUD/MainEditorButtons";
 
 k.scene("editorscene", () => {
 
+    k.setGravity(3700);
     k.setCamPos(0, k.height() * 0.64);
 
     addEnviromentBackground(editorManager.levelData);
@@ -20,8 +22,8 @@ k.scene("editorscene", () => {
     drawEditorGrid(64);
 
     const editPanel = k.add([
-        k.pos(0, k.height() - 128),
-        k.rect(k.width(), 128),
+        k.pos(0, k.height() - 200),
+        k.rect(k.width(), 200),
         k.area(),
         k.fixed(),
         k.layer("hud"),
@@ -29,30 +31,23 @@ k.scene("editorscene", () => {
         k.color(k.BLACK),
     ]);
 
+    editorManager.globalReferences["music"] = k.play(
+        editorManager.levelData.musicData.isCustom 
+            ? editorManager.levelData.musicData.musicID.toString() 
+            : songNames[editorManager.levelData.musicData.musicID]
+    );
+    editorManager.globalReferences["music"].stop();
+    editorManager.globalReferences["music"].seek(0);
+    //editorManager.globalReferences["music"].
+    
+
     const player = addPlayer();
     player.pos = k.vec2(0, editorManager.levelData.groundLevel);
     player.paused;
     editorManager.globalReferences["player"] = player;
 
-    // hud //
-    const lvlConfig = k.add([
-        k.pos(32, 32),
-        k.sprite("@config-o"),
-        k.scale(0.85),
-        k.fixed(),
-        k.area(),
-    ]);
+    addEditorButtons();
 
-    const cfgHud = addConfigHUD();
-
-    lvlConfig.onUpdate(() => {
-        if (lvlConfig.isClicked())
-        {
-            editorManager.configUIShow = !editorManager.configUIShow;
-            cfgHud.hidden = !editorManager.configUIShow;
-            editorManager.canEdit = false;
-        }
-    });
     
     for (let i = 0; i < objectsNames.length; i++)
     {
@@ -138,11 +133,15 @@ k.scene("editorscene", () => {
     k.onUpdate(() => {
 
         // /!editPanel.isHovering() || !lvlConfig.isHovering() || !editorManager.configUIShow;
-        if (editPanel.isHovering())
+        if (editPanel.isHovering() && !editorManager.isPlayMode)
             editorManager.canEdit = false;
-        else if (lvlConfig.isHovering())
+        else if (lvlConfig.isHovering() && !editorManager.isPlayMode)
             editorManager.canEdit = false;
-        else if (editorManager.configUIShow)
+        else if (lvlPlay.isHovering() && !editorManager.isPlayMode)
+            editorManager.canEdit = false;
+        else if (editorManager.configUIShow && !editorManager.isPlayMode)
+            editorManager.canEdit = false;
+        else if (editorManager.isPlayMode)
             editorManager.canEdit = false;
         else
             editorManager.canEdit = true;

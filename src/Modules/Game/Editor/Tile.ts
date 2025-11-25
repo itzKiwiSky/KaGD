@@ -27,6 +27,7 @@ export default function addTile(levelData: LevelData, pos: Vec2, objID: string)
         {
             objID: objID,
             idx: 0,
+            hitbox: null,
             repr: {},
         }
     ]);
@@ -64,7 +65,7 @@ export default function addTile(levelData: LevelData, pos: Vec2, objID: string)
     })
 
     tile.onUpdate(() => {
-        if (tile.isHovering() && k.isMousePressed("right") && !k.isKeyDown("control"))
+        if (tile.isHovering() && k.isMousePressed("right") && !k.isKeyDown("control") && editorManager.canEdit)
         {
             k.debug.log(tile.idx);
             tile.destroy();
@@ -88,7 +89,12 @@ export default function addTile(levelData: LevelData, pos: Vec2, objID: string)
     ]);
 
     if (def.kind === "solid")
+    {
+        hitbox.tags.push("solid");
         hitbox.use(k.body({ isStatic: true }));
+    }
 
+
+    tile.hitbox = hitbox;
     return tile;
 }

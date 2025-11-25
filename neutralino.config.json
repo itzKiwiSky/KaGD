@@ -1,0 +1,37 @@
+{
+  "applicationId": "com.lpmgames.gdka",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "documentRoot": "/assets/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "nativeAllowList": [
+    "app.*"
+  ],
+  "modes": {
+    "window": {
+      "title": "kaplay-neutralino-template",
+      "width": 1280,
+      "height": 768,
+      "minWidth": 640,
+      "minHeight": 480,
+      "icon": "/assets/icon.png"
+    }
+  },
+  "cli": {
+    "binaryName": "kaplay-neutralino-template",
+    "resourcesPath": "/public/",
+    "extensionsPath": "/extensions/",
+    "binaryVersion": "6.1.0",
+    "clientVersion": "6.1.0",
+    "frontendLibrary": {
+      "patchFile": "/index.html",
+      "devUrl": "http://localhost:3001",
+      "projectPath": "/",
+      "initCommand": "npm install",
+      "devCommand": "npm run dev",
+      "buildCommand": "npm run build"
+    }
+  }
+}

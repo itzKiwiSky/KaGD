@@ -26,6 +26,12 @@ k.loadSprite("button", "images/button.png", {
 // @ts-ignore
 const objModules = import.meta.glob('/assets/images/objects/*.png', { eager: true });
 
+// @ts-ignore
+const musicModules = import.meta.glob('/assets/music/*.ogg', { eager: true });
+Object.keys(musicModules).forEach((el, i, a) => {
+    k.loadMusic(`${getFileName(el).toLowerCase()}`, `music/${getFileName(el)}.ogg`);
+});
+
 //console.log(gndModules);
 
 Object.keys(objModules).forEach((el, i, a) => {
